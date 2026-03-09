@@ -61,5 +61,18 @@ namespace Authentication.BasicAuth.Authentication
                 return Task.FromResult(AuthenticateResult.Fail("Error"));
             }
         }
+
+        protected override async Task HandleChallengeAsync(AuthenticationProperties properties)
+        {
+            Response.StatusCode = StatusCodes.Status401Unauthorized;
+            Response.ContentType = "application/json";
+            var result = System.Text.Json.JsonSerializer.Serialize(new
+            {
+                success = false,
+                message = "Unauthorized: Invalid or missing credentials.",
+                timestamp = DateTime.UtcNow
+            });
+            await Response.WriteAsync(result);
+        }
     }
 }
