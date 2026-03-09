@@ -1,4 +1,5 @@
-﻿using Authentication.API_KEY.Models;
+﻿using Authentication.API_KEY.Data;
+using Authentication.API_KEY.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Authentication.API_KEY.Controllers
@@ -8,10 +9,11 @@ namespace Authentication.API_KEY.Controllers
     public class AuthController : ControllerBase
     {
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequest request)
+        public IActionResult Login([FromBody] LoginRequestModel request)
         {
-            // Simple login simulation
-            if (request.Username == "admin" && request.Password == "password")
+            User LoginUser = FakeDatabase.Users.FirstOrDefault(x => x.Username == request.Username 
+            && x.Password == request.Password)!;
+            if (LoginUser != null)
             {
                 return Ok(new { ApiKey = "my-secret-api-key-1" });
             }

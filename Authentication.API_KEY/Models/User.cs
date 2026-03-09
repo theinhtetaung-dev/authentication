@@ -1,8 +1,9 @@
-namespace Authentication.API_KEY.Models
+﻿namespace Authentication.API_KEY.Models
 {
-    public class LoginRequest
+    public class User
     {
         public string Username { get; set; }
+
         public string Password { get; set; }
     }
 }

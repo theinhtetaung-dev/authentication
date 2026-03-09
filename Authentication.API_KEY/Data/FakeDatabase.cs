@@ -5,6 +5,11 @@ namespace Authentication.API_KEY.Data
 {
     public static class FakeDatabase
     {
+        public static List<User> Users = new List<User>
+        {
+            new User { Username = "admin", Password = "admin" },
+            new User { Username = "user", Password = "user" }
+        };
         public static List<string> ApiKeys = new List<string>
         {
             "my-secret-api-key-1",
