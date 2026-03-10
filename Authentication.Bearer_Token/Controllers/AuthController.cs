@@ -37,8 +37,6 @@ namespace Authentication.Bearer_Token.Controllers
             {
                 return BadRequest("User already exists.");
             }
-
-            // In a real app, you would hash the password here
             user.Role = "User"; // Default role
             FakeDatabase.AddUser(user);
 
