@@ -1,0 +1,52 @@
+@Authentication.Bearer_Token_HostAddress = http://localhost:5071
+
+### Register a new user
+POST {{Authentication.Bearer_Token_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "Username": "newuser",
+  "Password": "password123"
+}
+
+### Login with Admin
+POST {{Authentication.Bearer_Token_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "Username": "admin",
+  "Password": "admin"
+}
+
+### Login with Regular User
+POST {{Authentication.Bearer_Token_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "Username": "user",
+  "Password": "user"
+}
+
+### Get Products (Authorized - any user)
+GET {{Authentication.Bearer_Token_HostAddress}}/api/product
+Authorization: Bearer <Insert Token Here>
+
+### Create Product (Authorized - Admin only)
+POST {{Authentication.Bearer_Token_HostAddress}}/api/product
+Authorization: Bearer <Insert Token Here>
+Content-Type: application/json
+
+{
+  "Id": 10,
+  "Name": "New Laptop",
+  "Price": 1200.00
+}
+
+### Delete Product (Authorized - Admin only)
+DELETE {{Authentication.Bearer_Token_HostAddress}}/api/product/1
+Authorization: Bearer <Insert Token Here>
+
+### Weather Forecast (Authorized - any user)
+GET {{Authentication.Bearer_Token_HostAddress}}/weatherforecast/
+Authorization: Bearer <Insert Token Here>
+Accept: application/json

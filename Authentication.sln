@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authentication.BasicAuth", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authentication.API_KEY", "Authentication.API_KEY\Authentication.API_KEY.csproj", "{2E81BDFD-C957-4AB2-9422-C762B8848607}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authentication.Bearer_Token", "Authentication.Bearer_Token\Authentication.Bearer_Token.csproj", "{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{2E81BDFD-C957-4AB2-9422-C762B8848607}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2E81BDFD-C957-4AB2-9422-C762B8848607}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2E81BDFD-C957-4AB2-9422-C762B8848607}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
