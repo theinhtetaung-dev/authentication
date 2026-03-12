@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authentication.API_KEY", "A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authentication.Bearer_Token", "Authentication.Bearer_Token\Authentication.Bearer_Token.csproj", "{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Authentication.JWT_Auth", "Authentication.JWT_Auth\Authentication.JWT_Auth.csproj", "{67D6AABB-A74B-41B7-B325-2053B6DA2930}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0854DEDA-9D5B-4E4B-A8BA-58CFCC94B001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{67D6AABB-A74B-41B7-B325-2053B6DA2930}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67D6AABB-A74B-41B7-B325-2053B6DA2930}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{67D6AABB-A74B-41B7-B325-2053B6DA2930}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{67D6AABB-A74B-41B7-B325-2053B6DA2930}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

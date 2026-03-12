@@ -1,0 +1,30 @@
+@Authentication.JWT_Auth_HostAddress = http://localhost:5251
+
+### Login to get Token
+# @name login
+POST {{Authentication.JWT_Auth_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+###
+
+@token = {{login.response.body.token}}
+
+### Get Weather Forecast (Authorized)
+GET {{Authentication.JWT_Auth_HostAddress}}/weatherforecast/
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Get Products (Authorized)
+GET {{Authentication.JWT_Auth_HostAddress}}/api/products/
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Get Admin Secret (Authorized - Admin Role)
+GET {{Authentication.JWT_Auth_HostAddress}}/api/products/admin-only
+Authorization: Bearer {{token}}
+Accept: application/json
