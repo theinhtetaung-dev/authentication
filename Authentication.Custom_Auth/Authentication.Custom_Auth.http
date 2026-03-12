@@ -1,0 +1,6 @@
+@Authentication.Custom_Auth_HostAddress = http://localhost:5009
+
+GET {{Authentication.Custom_Auth_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
