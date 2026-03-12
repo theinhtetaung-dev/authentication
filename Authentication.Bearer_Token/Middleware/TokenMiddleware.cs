@@ -1,4 +1,4 @@
-using Authentication.Bearer_Token.Services;
+﻿using Authentication.Bearer_Token.Services;
 using Microsoft.AspNetCore.Http;
 using System.Threading.Tasks;
 
@@ -29,7 +29,7 @@ namespace Authentication.Bearer_Token.Middleware
                 await context.Response.WriteAsync("Authorization header missing.");
                 return;
             }
-
+            //Token ကို ဖြတ်ထုတ်
             var token = authHeader.ToString();
             if (token.StartsWith("Bearer "))
             {

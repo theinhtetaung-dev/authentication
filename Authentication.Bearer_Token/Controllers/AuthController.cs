@@ -10,16 +10,18 @@ namespace Authentication.Bearer_Token.Controllers
     public class AuthController : ControllerBase
     {
         private readonly ITokenService _tokenService;
+        private readonly IUserService _userService;
 
-        public AuthController(ITokenService tokenService)
+        public AuthController(ITokenService tokenService, IUserService userService)
         {
             _tokenService = tokenService;
+            _userService = userService;
         }
 
         [HttpPost("login")]
         public IActionResult Login([FromBody] LoginRequestModel request)
         {
-            var user = FakeDatabase.Users.FirstOrDefault(x => x.Username == request.Username && x.Password == request.Password);
+            var user = _userService.Authenticate(request.Username, request.Password);
 
             if (user == null)
             {
@@ -33,12 +35,11 @@ namespace Authentication.Bearer_Token.Controllers
         [HttpPost("register")]
         public IActionResult Register([FromBody] User user)
         {
-            if (FakeDatabase.Users.Any(x => x.Username == user.Username))
+            user.Role = "User"; // Default role
+            if (!_userService.Register(user))
             {
                 return BadRequest("User already exists.");
             }
-            user.Role = "User"; // Default role
-            FakeDatabase.AddUser(user);
 
             return Ok("User registered successfully.");
         }

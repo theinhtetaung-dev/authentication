@@ -1,18 +1,13 @@
-﻿using Authentication.BasicAuth.Models;
+using Authentication.BasicAuth.Data;
+using Authentication.BasicAuth.Models;
 
 namespace Authentication.BasicAuth.Services
 {
-    public class UserService
+    public class UserService : IUserService
     {
-        private List<User> users = new()
+        public User? Validate(string username, string password)
         {
-            new User { Username = "admin", Password = "1234" }
-        };
-
-        public User Validate(string username, string password)
-        {
-            return users.FirstOrDefault(x =>
-                x.Username == username && x.Password == password)!;
+            return FakeDatabase.Users.FirstOrDefault(x => x.Username == username && x.Password == password);
         }
     }
 }

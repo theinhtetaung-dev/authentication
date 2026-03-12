@@ -9,20 +9,21 @@ namespace Authentication.JWT_Auth.Controllers
     public class AuthController : ControllerBase
     {
         private readonly ITokenService _tokenService;
+        private readonly IUserService _userService;
 
-        public AuthController(ITokenService tokenService)
+        public AuthController(ITokenService tokenService, IUserService userService)
         {
             _tokenService = tokenService;
+            _userService = userService;
         }
 
         [HttpPost("login")]
         public IActionResult Login([FromBody] LoginModel login)
         {
-            // For demonstration purposes, we'll use a hardcoded user check.
-            // In a real application, you would check against a database.
-            if (login.Username == "admin" && login.Password == "password123")
+            var user = _userService.Authenticate(login.Username, login.Password);
+
+            if (user != null)
             {
-                var user = new User { Username = login.Username, Role = "Admin" };
                 var response = _tokenService.CreateToken(user);
                 return Ok(response);
             }
